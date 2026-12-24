@@ -771,6 +771,8 @@ class TestIntelHex(TestIntelHexBase):
                 ih[i] = i
             return ih
         ih = ihex(8)
+        del ih[0:0]     # empty slice
+        self.assertEqual(ihex(8).todict(), ih.todict())
         del ih[:]       # delete all data
         self.assertEqual({}, ih.todict())
         ih = ihex(8)
